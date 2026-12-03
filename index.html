@@ -10,6 +10,9 @@
   <title>Геометрия Киселёва — современное открытое издание</title>
   <link rel="canonical" href="https://rockyversus.github.io/kiselev/">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    html:has(#compare-351:target) { scroll-behavior: auto; }
+  </style>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Геометрия Киселёва">
@@ -101,6 +104,8 @@
         <div class="prose">
           <p>Андрей Петрович Киселёв создал учебник, который пережил десятилетия. Нам не хочется заменять его подход новым: хочется убрать те препятствия, которые появились за сто с лишним лет.</p>
           <p><strong>Наш принцип:</strong> если современный школьник понимает фразу Киселёва, её не нужно переписывать. Поэтому мы сохраняем ход доказательств, обозначения, нумерацию и чертежи — и аккуратно обновляем форму.</p>
+          <p><strong>Чем это издание отличается от других?</strong> В разных изданиях одна и та же теорема может начинаться с разных вопросов. Здесь можно прочитать, как к ней подводил Киселёв в 1914 году, без старой орфографии и с заново начерченными рисунками. Например, перед теоремой о перпендикуляре к плоскости он предлагает построение, из которого сам собой возникает вопрос для класса: если прямой угол получился в двух направлениях, получится ли он в любом другом?</p>
+          <p><a class="inline-link" href="#compare-351">Посмотреть построение и сверить со сканом</a></p>
           <a class="inline-link" href="https://github.com/rockyversus/kiselev-geometry-schoolbook" target="_blank" rel="noopener">Подробнее об издании и авторстве <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -174,11 +179,40 @@
         <figure class="page-frame"><div class="page-top"><span>СОВРЕМЕННАЯ РЕДАКЦИЯ</span><strong>2026</strong></div><button class="page-image-button" type="button" data-zoom="assets/stereo-modern.webp" data-zoom-alt="Современная редакция: страница 11, рисунки 301–302"><img src="assets/stereo-modern.webp" alt="Страница 11 современной редакции с рисунками 301 и 302" loading="lazy"><span class="zoom-hint">Увеличить <span aria-hidden="true">↗</span></span></button><figcaption>Выпуск v1.0.1 · страница 11</figcaption></figure>
       </div>
       <p class="compare-caption"><span class="caption-rule"></span>Это реальные страницы проекта, а не иллюстративный макет. Нажми на страницу, чтобы рассмотреть текст и чертёж.</p>
-      <details class="extra-compare"><summary>Ещё один пример: перпендикуляр к плоскости (§ 351, рисунок 304) <span aria-hidden="true">+</span></summary><div class="page-pair">
-        <figure class="page-frame"><div class="page-top"><span>ОРИГИНАЛ</span><strong>1914</strong></div><button class="page-image-button" type="button" data-zoom="assets/stereo-1914-2.webp" data-zoom-alt="Печатная страница 275 оригинала, рисунок 304"><img src="assets/stereo-1914-2.webp" alt="Оригинальная страница 275 с рисунком 304" loading="lazy"><span class="zoom-hint">Увеличить ↗</span></button><figcaption>Скан № 286 · печатная страница 275</figcaption></figure>
-        <div class="compare-arrow" aria-hidden="true">→</div>
-        <figure class="page-frame"><div class="page-top"><span>СОВРЕМЕННАЯ РЕДАКЦИЯ</span><strong>2026</strong></div><button class="page-image-button" type="button" data-zoom="assets/stereo-modern-2.webp" data-zoom-alt="Современная редакция, страница 14, рисунок 304"><img src="assets/stereo-modern-2.webp" alt="Страница 14 опубликованного PDF с рисунком 304" loading="lazy"><span class="zoom-hint">Увеличить ↗</span></button><figcaption>Выпуск v1.0.1 · страница 14</figcaption></figure>
-      </div></details>
+      <details class="extra-compare" id="compare-351">
+        <summary>Ещё один пример: перпендикуляр к плоскости (§ 351, рисунок 304) <span aria-hidden="true">+</span></summary>
+        <div class="page-pair">
+          <figure class="page-frame"><div class="page-top"><span>ОРИГИНАЛ</span><strong>1914</strong></div><button class="page-image-button" type="button" data-zoom="assets/stereo-1914-2.webp" data-zoom-alt="Печатная страница 275 оригинала, рисунок 304"><img src="assets/stereo-1914-2.webp" alt="Оригинальная страница 275 с рисунком 304" loading="lazy"><span class="zoom-hint">Увеличить ↗</span></button><figcaption>Скан № 286 · печатная страница 275</figcaption></figure>
+          <div class="compare-arrow" aria-hidden="true">→</div>
+          <figure class="page-frame"><div class="page-top"><span>СОВРЕМЕННАЯ РЕДАКЦИЯ</span><strong>2026</strong></div><button class="page-image-button" type="button" data-zoom="assets/stereo-modern-2.webp" data-zoom-alt="Современная редакция, страница 14, рисунок 304"><img src="assets/stereo-modern-2.webp" alt="Страница 14 опубликованного PDF с рисунком 304" loading="lazy"><span class="zoom-hint">Увеличить ↗</span></button><figcaption>Выпуск v1.0.1 · страница 14</figcaption></figure>
+        </div>
+        <p class="compare-caption">
+          <span class="caption-rule" aria-hidden="true"></span>
+          <span>В учебнике Ершова, Петрунина и Табачникова за постановкой вопроса следует теорема (<a class="inline-link" href="https://arxiv.org/pdf/1806.06942#page=221">§ 298</a>). В издании 1914 года Киселёв начинает с построения, которое можно предложить классу перед доказательством.</span>
+        </p>
+      </details>
+      <script>
+        (() => {
+          const example = document.getElementById('compare-351');
+          const link = document.querySelector('a[href="#compare-351"]');
+
+          function openLinkedExample() {
+            if (window.location.hash === link.hash) example.open = true;
+          }
+
+          link.addEventListener('click', () => { example.open = true; });
+          window.addEventListener('hashchange', openLinkedExample);
+          openLinkedExample();
+
+          if (window.location.hash === link.hash) {
+            window.addEventListener('load', () => {
+              if (window.location.hash === link.hash) {
+                example.scrollIntoView({ behavior: 'instant' });
+              }
+            }, { once: true });
+          }
+        })();
+      </script>
       <div class="feature-grid">
         <article class="feature"><span class="feature-num">01 /</span><h3>Верность источнику</h3><p>Сверяем текст с оригиналом. Расхождения и спорные места поясняем редакторскими примечаниями.</p></article>
         <article class="feature"><span class="feature-num">02 /</span><h3>Современное чтение</h3><p>Орфография приведена к современной — без переписывания удачных объяснений автора.</p></article>
