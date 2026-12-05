@@ -12,6 +12,26 @@
   <link rel="stylesheet" href="styles.css">
   <style>
     html:has(#compare-351:target) { scroll-behavior: auto; }
+    .hero.hero-lesson { grid-template-areas: "copy diagram" "links diagram"; grid-template-rows: auto auto; row-gap: 20px; min-height: 0; }
+    .hero-lesson .hero-content { grid-area: copy; padding-top: 0; }
+    .hero-lesson .lesson-question { max-width: 39em; color: var(--ink); }
+    .hero-lesson .lesson-question h2 { font: 700 clamp(19px, 2vw, 26px)/1.2 var(--serif); margin: 0 0 9px; }
+    .hero-lesson .lesson-question p { margin: 0 0 8px; }
+    .hero-lesson .lesson-figure { grid-area: diagram; place-self: center; width: min(100%, 360px); margin: 0; color: var(--ink); text-align: center; }
+    .hero-lesson .lesson-figure svg { display: block; width: 100%; height: auto; background: var(--paper); border: 1px solid var(--line); }
+    .hero-lesson .lesson-figure figcaption { margin-top: 5px; color: #58655b; font-size: 12px; }
+    .hero-lesson .lesson-links { grid-area: links; align-self: start; }
+    @media (max-width: 900px) {
+      .hero.hero-lesson { grid-template-areas: "copy" "diagram" "links"; row-gap: 13px; }
+      .hero-lesson .lesson-figure { width: min(100%, 265px); }
+    }
+    @media (max-width: 580px) {
+      .hero.hero-lesson { padding-top: 24px; padding-bottom: 28px; }
+      .hero-lesson h1 { margin: 14px 0; }
+      .hero-lesson .lesson-figure { width: min(100%, 190px); }
+      .hero-lesson .lesson-links { max-width: none; }
+      .hero-lesson .lesson-links .button-dark { gap: 10px; padding-inline: 14px; text-align: left; }
+    }
   </style>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
@@ -48,23 +68,39 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero hero-lesson" aria-labelledby="hero-title">
       <div class="hero-content">
-        <div class="kicker"><span class="kicker-rule"></span> КЛАССИКА ГЕОМЕТРИИ · 1914 / СЕГОДНЯ</div>
-        <h1 id="hero-title">Геометрия<br>Киселёва<span class="hero-dot">.</span><br><em>Новая жизнь</em><br>учебника 1914 года</h1>
-        <p class="hero-lead">Сохраняем авторскую ясность, переводим текст на современную орфографию и заново строим геометрические чертежи. Бесплатно, с открытыми исходниками.</p>
-        <div class="hero-actions">
-          <a class="button button-dark" href="assets/kiselev-stereometry-book-1.pdf" target="_blank" rel="noopener">Читать книгу <span aria-hidden="true">↗</span></a>
-          <a class="button button-link" href="#library">Все книги <span aria-hidden="true">↓</span></a>
+        <div class="kicker"><span class="kicker-rule"></span> ОТКРЫТОЕ ИЗДАНИЕ · 1914 / СЕГОДНЯ</div>
+        <h1 id="hero-title">Геометрия<br>Киселёва<span class="hero-dot">.</span></h1>
+        <div class="lesson-question">
+          <h2>Как начать урок о перпендикуляре к плоскости?</h2>
+          <p>На рисунке прямая AB образует прямой угол с двумя прямыми на плоскости, которые проходят через точку C. А если провести через C третью прямую в другом направлении, угол с AB тоже будет прямым?</p>
+          <p>С этого вопроса можно начать урок, прежде чем формулировать теорему.</p>
         </div>
-        <div class="hero-note"><span class="note-mark" aria-hidden="true">✦</span><span>Уже опубликована Книга I стереометрии «Прямые и плоскости».<br>Библиотека будет постепенно пополняться.</span></div>
       </div>
-      <div class="hero-art" aria-label="Страницы оригинального издания и современной редакции">
-        <div class="hero-ellipse" aria-hidden="true"></div>
-        <figure class="hero-sheet sheet-back"><img src="assets/stereo-1914.webp" alt="Настоящая отсканированная страница учебника Киселёва 1914 года" loading="eager"><figcaption>1914</figcaption></figure>
-        <figure class="hero-sheet sheet-front"><img src="assets/stereo-modern.webp" alt="Страница современной редакции стереометрии: рисунки 301 и 302" loading="eager"><figcaption>СЕГОДНЯ</figcaption></figure>
-        <div class="hero-stamp">1914 <span>↗</span> 2026</div>
-        <span class="hero-gridmark mark-a" aria-hidden="true">∠</span>
+      <figure class="lesson-figure">
+        <svg viewBox="0 0 360 355" width="360" height="355" role="img" aria-labelledby="lesson-svg-title lesson-svg-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="lesson-svg-title">Рисунок 304. Построение из § 351</title>
+          <desc id="lesson-svg-desc">Плоскости P и Q пересекаются по прямой AB. Плоскость R пересекает P и Q по прямым CD и CE, которые проходят через точку C на AB.</desc>
+          <g transform="translate(164 170) scale(44 -44)" fill="none" stroke="currentColor" stroke-width=".042" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-1.4 1.26H-2.05L-3 -1.38M-3 -1.38H2.7L3.65 1.26H2.05"/>
+            <path d="M-1.4 1.26H2.05" stroke-dasharray=".09 .08"/>
+            <path d="M-1.4 2.5L2.05 3.28V.78L-1.4 0M-1.4 2.5L1.2 1.58V-.92L-1.4 0V2.5"/>
+            <path d="M-1.4 0V-1.38M2.05 .78V-1.38M1.2 -.92V-1.38M-1.4 -2.7L2.05 -1.92" stroke-dasharray=".09 .08"/>
+            <path d="M-1.4 -1.38V-2.7L1.2 -3.62V-1.38M2.05 -1.38V-1.92"/>
+          </g>
+          <g fill="currentColor" font-family="Georgia, serif" font-size="17" font-style="italic">
+            <text x="87" y="59">A</text><text x="86" y="294">B</text><text x="86" y="175">C</text>
+            <text x="263" y="140">D</text><text x="225" y="204">E</text>
+            <text x="223" y="50">P</text><text x="180" y="113">Q</text><text x="48" y="220">R</text>
+          </g>
+        </svg>
+        <figcaption>§ 351 · рис. 304</figcaption>
+      </figure>
+      <div class="lesson-links hero-actions">
+        <a class="button button-dark" href="#compare-351">Как Киселёв подводит к доказательству <span aria-hidden="true">↓</span></a>
+        <a class="button button-link" href="assets/kiselev-stereometry-book-1.pdf" target="_blank" rel="noopener">Читать книгу <span aria-hidden="true">↗</span></a>
+        <a class="button button-link" href="#library">Все книги <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
@@ -194,19 +230,19 @@
       <script>
         (() => {
           const example = document.getElementById('compare-351');
-          const link = document.querySelector('a[href="#compare-351"]');
+          const links = document.querySelectorAll('a[href="#compare-351"]');
 
           function openLinkedExample() {
-            if (window.location.hash === link.hash) example.open = true;
+            if (window.location.hash === '#compare-351') example.open = true;
           }
 
-          link.addEventListener('click', () => { example.open = true; });
+          links.forEach(link => link.addEventListener('click', () => { example.open = true; }));
           window.addEventListener('hashchange', openLinkedExample);
           openLinkedExample();
 
-          if (window.location.hash === link.hash) {
+          if (window.location.hash === '#compare-351') {
             window.addEventListener('load', () => {
-              if (window.location.hash === link.hash) {
+              if (window.location.hash === '#compare-351') {
                 example.scrollIntoView({ behavior: 'instant' });
               }
             }, { once: true });
