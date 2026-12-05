@@ -14,6 +14,7 @@
     html:has(#compare-351:target) { scroll-behavior: auto; }
     .hero.hero-lesson { grid-template-areas: "copy diagram" "links diagram"; grid-template-rows: auto auto; row-gap: 20px; min-height: 0; }
     .hero-lesson .hero-content { grid-area: copy; padding-top: 0; }
+    .hero-lesson .lesson-audience { max-width: 39em; margin: 0 0 17px; color: #58655b; }
     .hero-lesson .lesson-question { max-width: 39em; color: var(--ink); }
     .hero-lesson .lesson-question h2 { font: 700 clamp(19px, 2vw, 26px)/1.2 var(--serif); margin: 0 0 9px; }
     .hero-lesson .lesson-question p { margin: 0 0 8px; }
@@ -28,7 +29,8 @@
     @media (max-width: 580px) {
       .hero.hero-lesson { padding-top: 24px; padding-bottom: 28px; }
       .hero-lesson h1 { margin: 14px 0; }
-      .hero-lesson .lesson-figure { width: min(100%, 190px); }
+      .hero-lesson .lesson-audience { font-size: 14px; line-height: 1.45; margin-bottom: 12px; }
+      .hero-lesson .lesson-figure { width: min(100%, 174px); }
       .hero-lesson .lesson-links { max-width: none; }
       .hero-lesson .lesson-links .button-dark { gap: 10px; padding-inline: 14px; text-align: left; }
     }
@@ -72,6 +74,7 @@
       <div class="hero-content">
         <div class="kicker"><span class="kicker-rule"></span> ОТКРЫТОЕ ИЗДАНИЕ · 1914 / СЕГОДНЯ</div>
         <h1 id="hero-title">Геометрия<br>Киселёва<span class="hero-dot">.</span></h1>
+        <p class="lesson-audience">Это издание в первую очередь для учителей геометрии, которые ищут другой способ объяснить знакомую тему. Здесь можно посмотреть, с каких вопросов и построений начинал Киселёв, и выбрать то, что пригодится на уроке.</p>
         <div class="lesson-question">
           <h2>Как начать урок о перпендикуляре к плоскости?</h2>
           <p>На рисунке прямая AB образует прямой угол с двумя прямыми на плоскости, которые проходят через точку C. А если провести через C третью прямую в другом направлении, угол с AB тоже будет прямым?</p>
