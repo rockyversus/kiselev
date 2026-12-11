@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6f3ea">
+  <title>Интерактивные чертежи · Геометрия Киселёва</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="interactive.css">
+  <script src="geometry.js" defer></script>
+  <script src="reader.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#work">К чертежам</a>
+<header class="topbar">
+  <a class="brand" href="https://rockyversus.github.io/kiselev/" aria-label="Геометрия Киселёва, главная">
+    <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M5 34h30V5M5 34l22-22" stroke="currentColor" stroke-width="2"/><circle cx="35" cy="34" r="2" fill="currentColor"/></svg></span>
+    <span class="brand-text">КИСЕЛЁВ <span>·</span> <small>открытое издание</small></span>
+  </a>
+  <a class="library-link" href="https://rockyversus.github.io/kiselev/#library">К библиотеке</a>
+</header>
+<main id="work">
+  <header class="intro-lab">
+    <p class="overline">Стереометрия</p>
+    <h1>Интерактивные чертежи</h1>
+    <p>Измените построение, выскажите догадку и проверьте её по книге.</p>
+  </header>
+  <nav class="selector" aria-label="Выбрать чертёж">
+    <a href="#p351"><span>§ 351</span> Третий угол</a>
+    <a href="#p347"><span>§ 347</span> Три точки</a>
+    <a href="#p405"><span>§ 405</span> Высота призмы</a>
+  </nav>
+  <article id="p351" class="lesson" aria-labelledby="heading351">
+    <header class="lesson-head">
+      <p class="overline">Книга I · Перпендикуляр к плоскости</p>
+      <h2 id="heading351">Два прямых угла. А третий?</h2>
+      <p>В плоскостях <i>P</i> и <i>Q</i> Киселёв провёл через <i>C</i> две прямые, <i>CD</i> и <i>CE</i>. Обе перпендикулярны <i>AB</i> и задают плоскость <i>R</i>.</p>
+    </header>
+    <div class="spread">
+      <div>
+        <figure class="drawing enhanced" hidden>
+          <figcaption><span>По рис. 304</span> Современная демонстрация</figcaption>
+          <svg class="scene" viewBox="0 0 360 260" role="img" aria-label="Плоскости P и Q пересекаются по AB. Плоскость R проходит через CD и CE."></svg>
+          <div class="controls">
+            <label for="r351">Поворот прямой в R</label><output for="r351">80°</output>
+            <div class="slider-row"><button type="button" data-step="-1" aria-label="Уменьшить на один шаг">−</button><input id="r351" type="range" min="0" max="180" step="1" value="80"><button type="button" data-step="1" aria-label="Увеличить на один шаг">+</button></div>
+            <div class="ends" aria-hidden="true"><span>0°</span><span>180°</span></div>
+          </div>
+        </figure>
+        <details class="original" open>
+          <summary>Рис. 304 в издании 1914 года</summary>
+          <figure><img loading="lazy" src="figures/304.webp" alt="Плоскости P и Q пересекаются по AB. Плоскость R проходит через CD и CE."><figcaption>А. П. Киселёв · 23-е издание · с. 275</figcaption></figure>
+        </details>
+      </div>
+      <div class="reading">
+        <div class="enhanced" hidden><h3>Попробуйте</h3><p>Поверните цветную прямую в плоскости <i>R</i>. Как вы думаете, изменится ли её угол с <i>AB</i>? Прежде чем проверить, выскажите догадку.</p>
+          <div class="instrument"><h4>Вид сверху на R</h4><svg class="inset" viewBox="0 0 240 86" role="img" aria-label="Вид сверху на R"></svg><p>С этого ракурса прямая AB видна как точка C.</p><p class="coincidence" aria-live="polite"></p></div>
+          <details class="angle-check"><summary>Проверить мой прогноз</summary><div class="finding"><strong class="measure"></strong><p>Таков угол с AB в пространстве. Рисунок на экране может показывать другой угол.</p></div></details></div>
+        <div class="book-link"><h3>У Киселёва</h3><p>В § 352 Киселёв переходит к рис. 305. Там общая точка обозначена <i>B</i>, третья прямая — <i>MN</i>. Как равенство треугольников помогает доказать, что угол прямой во всех направлениях?</p>
+          <a class="read-book" href="https://rockyversus.github.io/kiselev/assets/kiselev-stereometry-book-1.pdf#page=14" target="_blank" rel="noopener">К доказательству в § 352</a><small>Книга I, с. 14–15 PDF</small>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article id="p347" class="lesson" aria-labelledby="heading347">
+    <header class="lesson-head">
+      <p class="overline">Книга I · Положение плоскости</p>
+      <h2 id="heading347">Как провести плоскость через три точки?</h2>
+      <p>Через две точки <i>A</i> и <i>B</i> проходит прямая. Возьмём плоскость через эту прямую и закрепим её, как на оси. Третья точка <i>C</i> лежит вне прямой.</p>
+    </header>
+    <div class="spread">
+      <div>
+        <figure class="drawing enhanced" hidden>
+          <figcaption><span>По рис. 302</span> Современная демонстрация</figcaption>
+          <svg class="scene" viewBox="0 0 360 260" role="img" aria-label="Неподвижные точки A и B на оси вращения и точка C вне оси."></svg>
+          <div class="controls">
+            <label for="r347">Поворот вокруг AB</label><output for="r347">0°</output>
+            <div class="slider-row"><button type="button" data-step="-1" aria-label="Уменьшить на один шаг">−</button><input id="r347" type="range" min="0" max="175" step="5" value="0"><button type="button" data-step="1" aria-label="Увеличить на один шаг">+</button></div>
+            <div class="ends" aria-hidden="true"><span>0°</span><span>175°</span></div>
+          </div>
+        </figure>
+        <details class="original" open>
+          <summary>Рис. 302 в издании 1914 года</summary>
+          <figure><img loading="lazy" src="figures/302.webp" alt="Рисунок к доказательству единственности. E и F — точки пересечения прямой MD с AB и AC."><figcaption>А. П. Киселёв · 23-е издание · с. 272</figcaption></figure>
+        </details>
+      </div>
+      <div class="reading">
+        <div class="enhanced" hidden><h3>Попробуйте</h3><p>Поверните плоскость вокруг <i>AB</i> так, чтобы в ней оказалась <i>C</i>. Посмотрите вдоль оси: в каком положении линия плоскости пройдёт через точку?</p>
+          <div class="instrument"><h4>Вид вдоль AB</h4><svg class="inset" viewBox="0 0 240 86" role="img" aria-label="Вид вдоль AB"></svg><p>A и B совмещаются. Плоскость видна как прямая.</p></div>
+          <p class="state" aria-live="polite"></p></div>
+        <div class="book-link"><h3>У Киселёва</h3><p>Вращение даёт плоскость через три точки. Почему второй такой плоскости быть не может? На рис. 302 Киселёв берёт произвольную точку <i>M</i> и проводит через неё прямую <i>MD</i>.</p>
+          <a class="read-book" href="https://rockyversus.github.io/kiselev/assets/kiselev-stereometry-book-1.pdf#page=11" target="_blank" rel="noopener">К доказательству в § 347</a><small>Книга I, с. 11–12 PDF</small>
+        </div><details class="note"><summary>Примечание редакции к §§ 346–347</summary><p>«Плоскость <i>MN</i>» в § 346 служит названием плоскости на рисунке. Через две точки можно провести много плоскостей. Возможность повернуть плоскость вокруг <i>AB</i> до точки <i>C</i> Киселёв принимает в § 345, п. 7. В редакции Ершова, Петрунина и Табачникова единственность плоскости через три неколлинеарные точки принимается по аксиоме (§ 278).</p></details>
+      </div>
+    </div>
+  </article>
+  <article id="p405" class="lesson" aria-labelledby="heading405">
+    <header class="lesson-head">
+      <p class="overline">Книга II · Многогранники</p>
+      <h2 id="heading405">Что меняется при наклоне призмы?</h2>
+      <p>Верхнее основание пятиугольной призмы можно сдвинуть параллельно нижнему. Расстояние между плоскостями оснований при этом задано.</p>
+    </header>
+    <div class="spread">
+      <div>
+        <figure class="drawing enhanced" hidden>
+          <figcaption><span>По рис. 353</span> Современная демонстрация</figcaption>
+          <svg class="scene" viewBox="0 0 360 260" role="img" aria-label="Пятиугольная призма ABCDEA₁B₁C₁D₁E₁. Высота OO₁ проведена между основаниями."></svg>
+          <div class="controls">
+            <label for="r405">Сдвиг верхнего основания</label><output for="r405">1.5 ед.</output>
+            <div class="slider-row"><button type="button" data-step="-1" aria-label="Уменьшить на один шаг">−</button><input id="r405" type="range" min="0" max="3" step="0.25" value="1.5"><button type="button" data-step="1" aria-label="Увеличить на один шаг">+</button></div>
+            <div class="ends" aria-hidden="true"><span>0</span><span>3 ед.</span></div>
+          </div>
+        </figure>
+        <details class="original" open>
+          <summary>Рис. 353 в издании 1914 года</summary>
+          <figure><img loading="lazy" src="figures/353.webp" alt="Пятиугольная призма ABCDEA₁B₁C₁D₁E₁. Высота OO₁ проведена между основаниями."><figcaption>А. П. Киселёв · 23-е издание · с. 307</figcaption></figure>
+        </details>
+      </div>
+      <div class="reading">
+        <div class="enhanced" hidden><h3>Попробуйте</h3><p>Сдвиньте верхнее основание. Сравните высоту <i>OO₁</i> и боковое ребро <i>AA₁</i>. При каком положении ребром можно измерить высоту?</p>
+          <div class="instrument"><h4>Длины в пространстве</h4><dl class="ruler"><div><dt>Высота <i>OO₁</i></dt><dd data-height></dd></div><div><dt>Ребро <i>AA₁</i></dt><dd data-edge></dd></div></dl><p>Оба отрезка измерены в одних и тех же условных единицах.</p></div>
+          </div>
+        <div class="book-link"><h3>У Киселёва</h3><p>Найдите в § 405 слова, которыми Киселёв определяет высоту. Какое свойство боковых рёбер отличает прямую призму от наклонной?</p>
+          <a class="read-book" href="https://rockyversus.github.io/kiselev/assets/kiselev-polyhedra.pdf#page=2" target="_blank" rel="noopener">К определению высоты в § 405</a><small>Книга II, с. 2 PDF</small>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="lab-footer"><span>А. П. Киселёв. «Элементарная геометрия», 1914 · Общественное достояние.</span><span>Современные чертежи и редакция · <a href="https://creativecommons.org/licenses/by/4.0/deed.ru">CC BY 4.0</a></span></footer>
+</body>
+</html>
