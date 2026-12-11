@@ -11,6 +11,8 @@
   <link rel="canonical" href="https://rockyversus.github.io/kiselev/">
   <link rel="stylesheet" href="styles.css">
   <style>
+    .header-identity { display: grid; justify-items: start; }
+    .projects-back { display: inline-flex; align-items: center; min-height: 24px; font-size: 13px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
     html:has(#compare-351:target) { scroll-behavior: auto; }
     .hero.hero-lesson { grid-template-areas: "copy diagram" "links diagram"; grid-template-rows: auto auto; row-gap: 20px; min-height: 0; }
     .hero-lesson .hero-content { grid-area: copy; padding-top: 0; }
@@ -53,10 +55,13 @@
 <a class="skip-link" href="#main">Перейти к содержанию</a>
 <div class="site-shell">
   <header class="topbar" id="top">
-    <a class="brand" href="#top" aria-label="На главную">
-      <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M5 34 L35 34 L35 5" stroke="currentColor" stroke-width="2"/><path d="M5 34 L27 12" stroke="currentColor" stroke-width="2"/><circle cx="35" cy="34" r="2.2" fill="currentColor"/></svg></span>
-      <span class="brand-text">КИСЕЛЁВ <span>·</span> <small>открытое издание</small></span>
-    </a>
+    <div class="header-identity">
+      <a class="projects-back" href="https://rockyversus.github.io/#projects">← Все проекты Вадима</a>
+      <a class="brand" href="#top" aria-label="На главную">
+        <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M5 34 L35 34 L35 5" stroke="currentColor" stroke-width="2"/><path d="M5 34 L27 12" stroke="currentColor" stroke-width="2"/><circle cx="35" cy="34" r="2.2" fill="currentColor"/></svg></span>
+        <span class="brand-text">КИСЕЛЁВ <span>·</span> <small>открытое издание</small></span>
+      </a>
+    </div>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Основная навигация">
       <a href="#library">Книги</a>
