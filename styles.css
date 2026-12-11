@@ -147,3 +147,27 @@ h2{font-size:clamp(39px,4.25vw,63px);line-height:1.14;letter-spacing:-.045em;mar
 .contact-action:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .contact-action span{font-size:18px;line-height:1}
 @media(max-width:740px){.contact-grid{grid-template-columns:1fr}}
+
+/* Авторское оглавление внутри каталога книг */
+.toc-heading {margin-top: 48px; scroll-margin-top: 20px}
+.toc-heading h3 {font-size: clamp(26px, 3vw, 40px); margin: 0 0 10px; letter-spacing: -.035em}
+.toc-heading p {max-width: 68ch; line-height: 1.65; font-size: 14px; color: var(--ink-soft)}
+.author-toc {border-bottom: 1px solid var(--line); color: var(--ink)}
+.author-toc summary {width: fit-content; padding: 12px 4px 12px 0; min-height: 44px; font-size: 13px; line-height: 1.55; font-weight: 700; color: var(--green); cursor: pointer}
+.author-toc summary:hover, .author-toc a:hover {text-decoration: underline}
+.author-toc :is(summary,a):focus-visible {outline: 2px solid var(--green); outline-offset: 3px}
+.book-row:has(+ .toc-slot) {border-bottom: 0; padding-bottom: 0}
+.toc-slot summary {margin-left: 47px}
+.toc-body {border-left: 2px solid var(--line); margin: 0 0 18px 6px; padding: 0 0 2px 15px; max-width: 72ch; font-size: 14px; line-height: 1.5}
+.toc-body h5 {font: 600 16px/1.45 var(--serif); margin: 16px 0 5px}
+.toc-body ul {padding-left: 16px; margin: 5px 0 12px}
+.toc-body li {margin: 6px 0}
+.toc-body [data-pdf-point]::before {content: "· "; color: var(--ink-soft)}
+.toc-body .print-page {white-space: nowrap; color: var(--ink-soft); font: 12px var(--sans)}
+.toc-note, .toc-body [data-pdf-point] {font: 12px/1.55 var(--sans); color: var(--ink-soft)}
+.toc-body .editorial {list-style: none; font-style: italic}
+.toc-body a {color: var(--green); font: 700 13px/1.7 var(--sans); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap}
+.toc-paras {font-size: 13px}
+.toc-paras a {display: inline-block; padding: 3px 5px}
+@media (max-width: 650px) {.toc-slot summary {margin-left: 34px}}
+@media (max-width: 360px) {.toc-slot summary {margin-left: 28px}}
