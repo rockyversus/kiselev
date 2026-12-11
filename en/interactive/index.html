@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6f3ea">
+  <title>Two right angles. What about a third? · Kiselev, § 351</title>
+  <meta name="description" content="Rotate a line in Kiselev’s figure 304, make a conjecture and follow it into a proof. Includes a 12-minute teacher guide.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../interactive/interactive.css">
+  <link rel="stylesheet" href="lesson.css">
+  <script defer src="../../interactive/geometry.js"></script>
+  <script defer src="../../interactive/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#p351">Skip to the construction</a>
+<header class="topbar">
+  <a class="brand" href="https://rockyversus.github.io/kiselev/en/" aria-label="Kiselev’s open edition, English introduction">
+    <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M5 34h30V5M5 34l22-22" stroke="currentColor" stroke-width="2"/><circle cx="35" cy="34" r="2" fill="currentColor"/></svg></span>
+    <span class="brand-text">KISELEV <span>·</span> <small>open edition</small></span>
+  </a>
+  <a class="library-link" href="#teacher-guide">Teacher guide</a>
+</header>
+<main id="work">
+  <article class="lesson" id="p351" aria-labelledby="question"
+    data-coincident="The moving line now lies on {line}."
+    data-overlap="In the oblique view the moving line appears to lie on AB. Look down AB to see their different directions."
+    data-angle="Angle with AB in space: {angle}">
+    <header class="lesson-head">
+      <p class="overline">Solid geometry · § 351 · Figure 304</p>
+      <h1 id="question">Two right angles. <em>What about a third?</em></h1>
+      <p>Two planes, <i>P</i> and <i>Q</i>, meet along <i>AB</i>. At <i>C</i> on <i>AB</i>, draw <i>CD</i> in <i>P</i> and <i>CE</i> in <i>Q</i>, both perpendicular to <i>AB</i>. These two intersecting lines determine plane <i>R</i>.</p>
+    </header>
+    <div class="spread">
+      <div>
+        <figure class="drawing enhanced" hidden>
+          <figcaption><span>Figure 304</span> Modern interactive diagram</figcaption>
+          <svg class="scene" viewBox="0 0 360 260" role="img" aria-label="Oblique view. Two right-angle marks at C show the given angles. The thick moving line passes through C in plane R."></svg>
+          <div class="controls">
+            <label for="r351">Rotation in plane <i>R</i></label><output for="r351">80°</output>
+            <div class="slider-row">
+              <button type="button" data-step="-1" aria-label="Rotate back one degree">−</button>
+              <input id="r351" type="range" min="0" max="180" step="1" value="80">
+              <button type="button" data-step="1" aria-label="Rotate forward one degree">+</button>
+            </div>
+            <div class="ends" aria-hidden="true"><span>0°</span><span>180°</span></div>
+          </div>
+        </figure>
+        <details class="original" open>
+          <summary>See Kiselev’s original figure 304</summary>
+          <figure><img src="../../interactive/figures/304.webp" alt="In Kiselev’s drawing, AB passes through R at C. CD and CE are the intersections of R with P and Q respectively.">
+            <figcaption>A. P. Kiselev, <i>Elementary Geometry</i>, 1914.
+              <a href="https://rockyversus.github.io/kiselev/assets/stereo-1914-2.webp">Open printed page 275</a></figcaption>
+          </figure>
+        </details>
+      </div>
+      <div class="reading">
+        <div class="enhanced" hidden>
+          <h2 class="step-title">Make a prediction</h2>
+          <p>Rotate the brown line through <i>C</i>. What happens to its angle with <i>AB</i> as it turns in <i>R</i>? Tell a partner what you expect before you check.</p>
+          <div class="instrument">
+            <h3>Looking down <i>AB</i></h3>
+            <svg class="inset" viewBox="0 0 240 86" role="img" aria-label="Plan view of R. CD and CE stay fixed. The moving line turns about C."></svg>
+            <p>In this view, <i>AB</i> appears as the single point <i>C</i>.</p>
+            <p class="coincidence" aria-live="polite"></p>
+          </div>
+          <details class="angle-check"><summary>Check my prediction</summary>
+            <div class="finding"><strong class="measure"></strong><p>Try another direction. The slider measures rotation <em>within</em> <i>R</i>. This reading measures the angle <em>with</em> <i>AB</i> in three dimensions.</p></div>
+          </details>
+        </div>
+        <noscript><p>Use the 1914 figure. Imagine a third line through <i>C</i> in plane <i>R</i>. What angle would it make with <i>AB</i>?</p></noscript>
+        <div class="book-link" id="proof">
+          <h2 class="step-title">From the drawing to the proof</h2>
+          <p>Could a direction you have not tried give a different angle? In § 352 Kiselev takes an arbitrary line <i>MN</i>. Figure 305 calls the intersection <i>B</i>, the upright line <i>AA₁</i> and the plane <i>P</i>.</p>
+          <details class="proof-figure"><summary>Trace the last step in figure 305</summary>
+            <figure><img src="figure-305.webp" width="504" height="566" alt="A, B and A₁ lie on one line, with B between A and A₁. N lies on MN in plane P. Triangles ABN and A₁BN share BN.">
+              <figcaption>Figure 305 · detail from the modern edition</figcaption>
+            </figure>
+            <p>Kiselev proves that triangles <i>ABN</i> and <i>A₁BN</i> are congruent. Why must their equal angles at <i>B</i> each be a right angle?</p>
+          </details>
+          <a class="read-book" href="https://rockyversus.github.io/kiselev/assets/kiselev-stereometry-book-1.pdf#page=14" hreflang="ru">Read Kiselev’s proof in § 352</a>
+          <small>Russian PDF · Book I, pp. 14–15</small>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section id="teacher-guide" class="guide" aria-labelledby="guide-title">
+    <header><p class="overline">For teachers · 12 minutes</p><h2 id="guide-title">Teacher guide</h2>
+      <p>For students familiar with congruent triangles and angles on a straight line.</p></header>
+    <ol class="guide-steps">
+      <li><h3>Read the givens <small>0–2 min</small></h3>
+        <p>Show figure 304. Ask a student to trace <i>AB</i> and find <i>C</i>. Ask another to name the two lines known to make right angles with <i>AB</i>. Have the class identify the plane those lines determine. Give pairs a moment to predict what happens for a third line through <i>C</i> in that plane.</p></li>
+      <li><h3>Turn the line <small>2–5 min</small></h3>
+        <p>Let one partner move the slider while the other watches the view down <i>AB</i>. Pause at 45°, where the moving line lies on <i>CD</i>, then at 102°, where it appears to lie on <i>AB</i> in the oblique view. Ask which view helps them tell the lines apart. Have partners state their prediction before opening the angle reading.</p></li>
+      <li><h3>Make the claim precise <small>5–8 min</small></h3>
+        <p>Ask pairs to finish this sentence: “Every line in plane <i>R</i> through …”. Have them identify a direction between two slider settings. What reason do they have for including that direction in their claim? Take one response before opening figure 305.</p></li>
+      <li><h3>Read the last step <small>8–12 min</small></h3>
+        <p>In figure 305, find the arbitrary line <i>MN</i> through <i>B</i>. Kiselev obtains <i>AN = A₁N</i> earlier in the proof. With <i>BA = BA₁</i> and <i>BN</i> shared, ask students to justify the congruence of the two triangles. For an exit question, ask why their equal angles at <i>B</i> must each be 90°. Listen for two adjacent angles on a straight line, and for the fact that <i>MN</i> was arbitrary.</p></li>
+    </ol>
+  </section>
+  <section class="credits" id="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources &amp; credits</h2>
+    <ul>
+      <li>A. P. Kiselev, <i>Elementary Geometry</i>, 23rd edition (Moscow, 1914). <a href="https://rockyversus.github.io/kiselev/assets/stereo-1914-2.webp">Original page 275</a> (DjVu leaf 286). The proof continues on p. 276.</li>
+      <li>Vadim Stupnikov, editor and typesetter of the modern Russian edition. <a href="https://rockyversus.github.io/kiselev/assets/kiselev-stereometry-book-1.pdf#page=15" hreflang="ru">Figure 305 and the conclusion, PDF p. 15</a> · <a href="https://github.com/rockyversus/kiselev-geometry-schoolbook/blob/v1.0.1/Book/images/kiselev-stereo-304.tikz">TikZ source for figure 304</a>.</li>
+      <li><a href="https://rockyversus.github.io/kiselev/interactive/#p351" hreflang="ru">Russian interactive construction</a> · <a href="https://github.com/rockyversus/kiselev/tree/review/en-351-classroom/en/interactive">English activity source</a> · <a href="https://github.com/rockyversus/kiselev/tree/review/en-351-classroom/interactive">Shared geometry and drawing code</a>.</li>
+    </ul>
+    <p>The 1914 text and figure are in the public domain. The modern edition, redrawn figures, English activity and teaching notes are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The rotating line, numerical readout and view down <i>AB</i> were added for this activity’s Russian predecessor.</p>
+    <p><strong>Use of AI.</strong> ChatGPT drafted the English prompts and teacher guide, adapted the interface and ran the checks. The figure labels and proof references were checked against the 1914 scan and the published Russian PDF. Classroom testing is still pending.</p>
+  </section>
+</main>
+</body>
+</html>

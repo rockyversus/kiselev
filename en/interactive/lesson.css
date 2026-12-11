@@ -1,0 +1,30 @@
+body { font-size: 1rem; }
+.lesson-head h1 { margin: 0 0 .65rem; font: 400 clamp(2.25rem, 5vw, 4.35rem)/1.05 var(--serif); letter-spacing: -.045em; }
+.lesson-head h1 em { color: #516753; }
+.lesson-head { margin-block: 2.2rem 1.5rem; }
+.lesson-head > p:last-child { max-width: 80ch; }
+.lesson .step-title, .guide h2, .credits h2 { margin: 0 0 .5rem; font: 400 1.6rem/1.15 var(--serif); letter-spacing: -.02em; }
+.instrument h3 { margin: 0; font: 700 .95rem/1.4 var(--sans); }
+.proof-figure { margin-top: .6rem; }
+.proof-figure summary, .original a, .credits a { color: var(--green); text-decoration: underline; text-underline-offset: .18em; }
+.proof-figure summary { padding: .4rem 0; }
+.proof-figure figure { margin: .6rem 0; padding: .8rem; background: white; border: 1px solid var(--line); }
+.proof-figure img { display: block; width: auto; max-width: 100%; height: 15rem; object-fit: contain; margin: auto; }
+.proof-figure figcaption { text-align: center; font-size: .85rem; color: var(--ink-soft); }
+.guide, .credits { border-top: 1px solid var(--line); padding: 1.8rem 0; }
+.guide { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr); gap: 2rem; }
+.guide header > p:last-child { color: var(--ink-soft); max-width: 31ch; }
+.guide-steps { margin: 0; padding: 0; list-style: none; }
+.guide-steps li + li { margin-top: 1.1rem; }
+.guide-steps h3 { margin: 0; font: 600 1.05rem/1.5 var(--sans); }
+.guide-steps small { margin-left: .6em; font-weight: 400; color: var(--ink-soft); white-space: nowrap; }
+.guide-steps p, .credits p { margin: .3rem 0 .8rem; max-width: 76ch; }
+.credits { font-size: .95rem; }
+.credits ul { padding-left: 1.2em; max-width: 78ch; }
+.credits li { margin-block: .4em; }
+@media (max-width: 740px) {
+  .lesson-head { margin-top: .4rem; }
+  .reading > .enhanced > .step-title { display: none; }
+  .guide { display: block; }
+  .guide header > p:last-child { max-width: none; }
+}

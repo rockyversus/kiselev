@@ -3,7 +3,7 @@
   const {camera, perpendicular, plane, prism, origin, axis, plus, times, dot} = geometry;
   const ink = '#273f34', faint = '#687b6d', teal = '#206b62', ochre = '#985520';
   const format = (value, maximumFractionDigits = 2) =>
-    value.toLocaleString('ru-RU', {maximumFractionDigits});
+    value.toLocaleString(document.documentElement.lang, {maximumFractionDigits});
   const degrees = value => format(value) + '°';
 
   // Keep SVG details out of the model. All paths, including right-angle marks,
@@ -74,10 +74,17 @@
     top.path([times(direction,-2.45),times(direction,2.45)],{color:ochre,width:2.8});
     const coincidence = lesson.querySelector('.coincidence');
     const coincident = value===45 ? 'CD' : value===153 ? 'CE' : '';
-    coincidence.textContent = coincident ? 'Сейчас цветная прямая совпала с '+coincident+'.' :
-      value===102 ? 'В пространственном виде проекции цветной прямой и AB совпали.' : '';
+    const labels = lesson.dataset;
+    if (coincident) {
+      const message = labels.coincident || 'Сейчас цветная прямая совпала с {line}.';
+      coincidence.textContent = message.replace('{line}', coincident);
+    } else {
+      coincidence.textContent = value === 102
+        ? (labels.overlap || 'В пространственном виде проекции цветной прямой и AB совпали.')
+        : '';
+    }
     top.point(origin); top.label(origin,'C',-5,-5); top.finish();
-    lesson.querySelector('.measure').textContent = 'Угол с AB — ' + degrees(angle);
+    lesson.querySelector('.measure').textContent = (labels.angle || 'Угол с AB — {angle}').replace('{angle}', degrees(angle));
   }
 
   function drawPlane(lesson, value) {
