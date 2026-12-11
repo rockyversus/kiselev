@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ea">
+  <title>Kiselev’s Elementary Geometry | The 1914 Russian edition</title>
+  <meta name="description" content="Read Kiselev’s geometry in modern Russian spelling. Compare a construction from the 1914 textbook with the redrawn diagram and the published Russian PDF.">
+  <link rel="canonical" href="https://rockyversus.github.io/kiselev/en/">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .edition-hero { min-height: 0; align-items: center; }
+    .edition-hero figure { margin: 0; justify-self: center; width: min(47vw, 224px); }
+    .edition-hero figure img { width: 100%; height: auto; box-shadow: 0 10px 25px #18292124; }
+    .edition-hero figcaption { margin-top: .7rem; font-size: .8rem; color: var(--ink-soft); }
+    .edition-hero .hero-lead { margin-bottom: 1.25rem; }
+    .samples { padding-block: clamp(40px, 6vw, 80px); }
+    .samples .compare-heading, .samples .page-pair, .samples .compare-caption { max-width: 1070px; }
+    .edition-notes { padding-block: clamp(40px, 6vw, 80px); }
+    .edition-notes .prose { padding-top: 0; }
+    @media (max-width: 900px) { .edition-hero { grid-template-columns: 1fr; } .edition-hero figure { display: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Kiselev’s library in Russian">
+      <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M5 34 L35 34 L35 5 M5 34 L27 12" stroke="currentColor" stroke-width="2"/><circle cx="35" cy="34" r="2.2" fill="currentColor"/></svg></span>
+      <span class="brand-text">KISELEV <span>·</span> <small>open edition</small></span>
+    </a>
+    <a class="inline-link" href="../" lang="ru" hreflang="ru">По-русски</a>
+  </header>
+  <main id="main">
+    <section class="hero edition-hero" aria-labelledby="title">
+      <div class="hero-content">
+        <p class="kicker"><span class="kicker-rule"></span>MOSCOW, 1914 · 23RD EDITION</p>
+        <h1 id="title">Kiselev’s <em>Elementary Geometry</em></h1>
+        <p class="hero-lead">How do you lead a class from a drawing to a theorem? In his geometry textbook for secondary schools, Andrei Kiselev asks pupils to follow a construction before he gives them the result.</p>
+        <p class="hero-lead">The textbook in this library is published in Russian. You can read the complete first book of solid geometry, <i>Lines and Planes</i> (§§ 344–403), and the opening sections of Book II, <i>Polyhedra</i>.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#construction">Explore the construction ↓</a>
+          <a class="button button-outline" href="../assets/kiselev-stereometry-book-1.pdf" hreflang="ru">Read Book I (Russian PDF)</a>
+          <a class="inline-link" href="../#polyhedra" hreflang="ru">Latest Book II instalment</a>
+        </div>
+      </div>
+      <figure><img src="../assets/title-1914.webp" width="736" height="1279" alt="Title page of Kiselev’s 23rd edition, printed in Moscow in 1914"><figcaption>Title page of the 1914 edition</figcaption></figure>
+    </section>
+    <section class="compare-block samples" id="construction" aria-labelledby="construction-title">
+      <div class="compare-heading">
+        <div>
+          <h2 id="construction-title">Two right angles.<br><em>What about a third?</em></h2>
+          <p>In § 351, two planes meet along line AB. At C on AB, draw CD in one plane and CE in the other, both perpendicular to AB. The two new lines determine a plane of their own. If you draw a third line through C in that plane, must it also be perpendicular to AB? Let pupils make a prediction, then turn to the proof in § 352.</p>
+        </div>
+      </div>
+      <div class="page-pair">
+        <figure class="page-frame">
+          <div class="page-top"><span>ORIGINAL PRINTING</span><strong>1914</strong></div>
+          <a class="page-image-button" href="../assets/stereo-1914-2.webp"><img src="../assets/stereo-1914-2.webp" width="1350" height="2175" alt="Enlarge the original page with figure 304 and Kiselev’s construction"><span class="zoom-hint">View full page ↗</span></a>
+          <figcaption>Printed p. 275 · scan 286 · figure 304</figcaption>
+        </figure>
+        <span class="compare-arrow" aria-hidden="true">→</span>
+        <figure class="page-frame">
+          <div class="page-top"><span>OPEN EDITION</span><strong>2026</strong></div>
+          <a class="page-image-button" href="../assets/kiselev-stereometry-book-1.pdf#page=14"><img src="../assets/stereo-modern-2.webp" width="1350" height="1910" alt="Open page 14 of the Russian PDF with the redrawn figure and the start of the theorem"><span class="zoom-hint">Open PDF at p. 14 ↗</span></a>
+          <figcaption>Book I, v1.0.1 · PDF p. 14 · figure 304</figcaption>
+        </figure>
+      </div>
+      <p class="compare-caption">Earlier in the book, § 347 asks how many planes pass through three non-collinear points. <a class="inline-link" href="../assets/kiselev-stereometry-book-1.pdf#page=11">See figure 302 on p. 11 ↗</a></p>
+    </section>
+    <section class="section edition-notes intro-grid" aria-labelledby="editing">
+      <div><h2 id="editing">Reading the <em>1914 text</em> today</h2></div>
+      <div class="prose">
+        <p>We follow the order of the 23rd edition, modernise the Russian spelling and keep Kiselev’s proofs, paragraph numbers and figure labels. Editorial notes flag problems in the original. The diagrams are redrawn in TikZ so that readers can inspect the geometry and reuse a figure in class.</p>
+        <p>ChatGPT assists with transcription, editing and typesetting. Readers can compare the result with the historical pages and inspect the LaTeX and TikZ sources.</p>
+        <p><a class="inline-link" href="https://commons.wikimedia.org/wiki/File:%D0%90._%D0%9F._%D0%9A%D0%B8%D1%81%D0%B5%D0%BB%D1%91%D0%B2._%D0%AD%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F_%281914%29.djvu">Browse the 1914 original</a> &nbsp; <a class="inline-link" href="https://github.com/rockyversus/kiselev-geometry-schoolbook">Explore the book sources</a></p>
+        <p>Looking for a textbook in English? Alexander Givental adapted Kiselev for English-speaking readers. Sumizdat publishes his <a class="inline-link" href="https://www.sumizdat.org/geom1.html">Planimetry</a> and <a class="inline-link" href="https://www.sumizdat.org/geom2.html">Stereometry</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>Andrei Kiselev wrote the original text, now in the public domain. Vadim Stupnikov edits and typesets this edition. The modern text and new diagrams are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p>Used a page in class or spotted a discrepancy? <a href="mailto:vad.v.stu@gmail.com">Write to the editor</a>.</p>
+  </footer>
+</body>
+</html>
