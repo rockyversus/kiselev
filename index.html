@@ -11,6 +11,10 @@
   <link rel="canonical" href="https://rockyversus.github.io/kiselev/">
   <link rel="stylesheet" href="styles.css">
   <style>
+    .search-entry { display:inline-flex; gap:7px; align-items:center; min-height:44px; justify-content:center; font-weight:600; font-size:14px; margin-left:auto; }
+    .search-entry:hover { text-decoration:underline; text-underline-offset:4px }
+    @media(max-width:520px) { .topbar#top { gap:6px } .header-identity .brand-text small,.header-identity .brand-text span { display:none } }
+    @media(min-width:1101px) and (max-width:1230px) { .topbar#top { padding-inline:3%; gap:15px } .header-identity .brand-text small,.header-identity .brand-text span { display:none } }
     .header-identity { display: grid; justify-items: start; }
     .projects-back { display: inline-flex; align-items: center; min-height: 24px; font-size: 13px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
     html:has(#compare-351:target) { scroll-behavior: auto; }
@@ -62,6 +66,7 @@
         <span class="brand-text">КИСЕЛЁВ <span>·</span> <small>открытое издание</small></span>
       </a>
     </div>
+    <a class="search-entry" href="search/index.html" aria-label="Поиск по учебнику"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Поиск</a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Основная навигация">
       <a href="#library">Книги</a>
