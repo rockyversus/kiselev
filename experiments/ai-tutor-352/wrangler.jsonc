@@ -1,0 +1,11 @@
+{
+  "name": "kiselev-ai-tutor-352",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-13",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    { "name": "PER_CLIENT", "namespace_id": "35201", "simple": { "limit": 3, "period": 60 } },
+    { "name": "TOTAL", "namespace_id": "35202", "simple": { "limit": 12, "period": 60 } }
+  ]
+}

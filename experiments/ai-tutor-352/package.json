@@ -1,0 +1,8 @@
+{
+  "name": "kiselev-ai-tutor-352-pilot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
