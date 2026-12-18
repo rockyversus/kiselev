@@ -22,13 +22,14 @@
     a.rel='noopener noreferrer';
     return a;
   }
-  function result({row,part,fig}) {
+  function result({row,part,fig,condition}) {
     const book=KISELEV.books[row.book], start=row.parts[0].page;
     const pdf=page=>'../'+book.url+'#page='+page;
     const item=document.createElement('article');
     const title=make('h2',row.proof?'Теорема и доказательство':row.title || (row.n<read.first?'Введение':'Стереометрия'));
     title.prepend(make('span','§ '+row.n));
     item.append(title);
+    if (condition) item.append(make('strong',condition));
     const quote=part.quote;
     if (quote) {
       const lead=/^[а-яё]/.test(quote)?'…':'';

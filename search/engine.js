@@ -82,6 +82,33 @@ const KiselevSearch = (() => {
       for(const v of vocab) if(near(w,v)) hits.add(stem(v));
       return hits.size===1 ? [...hits][0] : stem(w);
     };
+    // These two constructions share most words. Resolve the condition before
+    // stop-word filtering drops "не". Only return complete, indexed excerpts.
+    function excerpt(pattern) {
+      for (const row of data.rows) for (const part of row.parts) {
+        const quote=[part.quote,...part.extra].find(s=>pattern.test(s));
+        if (quote) return {row,part:{...part,quote}};
+      }
+    }
+    const line=excerpt(/^Через любую прямую можно провести бесчисленное множество плоскостей\.$/);
+    const triple=excerpt(/^Через любые три точки .*не лежащие на одной прямой, можно провести ровно одну плоскость\.$/);
+    function planeCount(q) {
+      if (!line || !triple || !/через/.test(q)) return;
+      if (/^через (?:одну |любую |данную )?прямую[?.…]*$/.test(q)) return [line];
+      if (!/плоскост/.test(q) || !/сколько|число|количество|провести|проход|пройд|построить/.test(q)) return;
+      if (/параллел|перпендик|угол|пересеч|скрещ|уравнен|координат|вектор|расстоян|окруж|касатель|отрез|пирами|призм|куб|сфер|шар|проект|проекц/.test(q)) return;
+      if (/через (?:одну |любую |данную |эту |заданную |одну и ту же )?прямую(?![а-я])/.test(q)
+          && !/точ[ке]|две|вторую|еще|другую/.test(q)) return [line];
+      if (/через (?:две|два) (?:различные )?точки/.test(q) && !/прям|треть|еще|вне/.test(q))
+        return [{...line,condition:'Две различные точки задают прямую'}];
+      if (!/через (?:(?:любые|данные|заданные) )?три (?:различные )?точки/.test(q)) return;
+      const aligned={...line,condition:'Три точки на одной прямой'};
+      const separate={...triple,condition:'Три точки не лежат на одной прямой'};
+      if (/не ?коллинеар|вне одной прямой|не (?:лежа|находя|располож|принадлеж|на (?:одной|общей) прямой)/.test(q))
+        return [separate];
+      if (/коллинеар|на (?:одной (?:и той же )?|общей )?прямой|принадлеж[а-я]+ одной прямой/.test(q)) return [aligned];
+      return [separate,aligned];
+    }
     function search(query) {
       let q=query.toLowerCase().replaceAll('ё','е').trim().slice(0,240);
       if (!q) return [];
@@ -104,6 +131,8 @@ const KiselevSearch = (() => {
           .replace(/(?:наклон|угол) (?:между )?прямой и плоскостью/g,'угол прямой с плоскостью')
           .replace(/уг(ол|ла|лу|лом) (?:между )?(?:двумя |двух )?плоскост(ями|ей)/g,'двугранный угол')
           .replace(/(две|двух|двумя) линии/g,'$1 прямые');
+        const construction=planeCount(q.replace(/\s+/g,' '));
+        if (construction) return construction;
       }
       const subject=/^(уравнен|координат|вектор|интеграл|касательн|вписан|описан|объем|площад|окруж|пифагор|радиус|сфер|конус|цилиндр|шар|синус|косинус|логарифм|катет|гипотенуз|медиан|диагонал|пирамид|призм|параллелепипед|куб$|тетраэдр|сечен|равенств)/;
       const raw=words(q).filter(w=>!stop.has(w));

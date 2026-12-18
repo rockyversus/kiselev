@@ -133,6 +133,12 @@ def parse_pdf(key, url, first, last):
             extra = [q for q in quotes if q != quote and q.endswith('.') and
                      re.search('называется (апофемой|кубом|диагональной плоскостью)|боковыми рёбрами|боковые рёбра перпендикулярны|число граней|наклонные с равными|проекции равны|называется правильной|линейным углом', q)]
             extra += re.findall(r'Через две (?:пересекающиеся|параллельные) прямые можно провести ровно одну плоскость|то она параллельна самой плоскости\.', compact(content))
+            # Keep the complete conditions, including the parenthesised figure
+            # reference and the original point names in the three-point theorem.
+            extra += re.findall(
+                r'Через любую прямую можно провести бесчисленное множество плоскостей\.|'
+                r'Через любые три точки(?: \([^)]{1,64}\))?, не лежащие на одной прямой, можно провести ровно одну плоскость\.',
+                compact(content))
             parts.append(dict(page=page, text=' '.join(terms), quote=quote, extra=extra))
         if not parts or parts[0]['page'] != min(pages):
             raise ValueError(f'Нет текста на первой странице § {n}')
