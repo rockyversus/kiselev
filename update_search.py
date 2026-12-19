@@ -56,6 +56,7 @@ def parse_pdf(key, url, first, last):
             raise ValueError('Диапазоны выпуска в карточке и в PDF различаются')
 
     sections, figures, captions = {}, {}, {}
+    section_titles = {}
     active = None
     for page, part in enumerate(raw.split('\f'), 1):
         # Remove running page numbers, headers, and chapter names between paragraphs.
@@ -74,8 +75,15 @@ def parse_pdf(key, url, first, last):
                 continue
             if m[2] or n not in expected or n in sections:
                 raise ValueError(f'Вне диапазона или повтор номера {m[0].strip()} на с. {page}')
+            # A left-aligned heading immediately before the paragraph number
+            # belongs to the new section, even when it starts a new PDF page.
+            prefix = part[start:m.start()]
+            label = re.search(r'(?m)^([А-ЯЁ][а-яё ,–-]{3,74})\s*\Z', prefix)
+            if label:
+                section_titles[n] = label[1].strip()
+                prefix = prefix[:label.start()]
             if active is not None:
-                sections[active][page] = part[start:m.start()]
+                sections[active][page] = prefix
             active, start = n, m.end()
             sections[n] = {}
         if active is not None:
@@ -95,7 +103,7 @@ def parse_pdf(key, url, first, last):
             raise ValueError(f'Расхождение с оглавлением у § {n}')
         body = compact(' '.join(pages.values()))
         heading = re.match(r'([А-ЯЁ][а-яёА-ЯЁ ,:–-]{3,74}(?: [12])?)\. ', body)
-        title = heading[1] if heading else ''
+        title = heading[1] if heading else section_titles.get(n, '')
         # Locate actual captions, including several captions on one line. Use references
         # for shared diagrams, but never use a cross-reference as a page locator.
         owned = [int(f) for f in CAPTION.findall(body)]
@@ -120,7 +128,8 @@ def parse_pdf(key, url, first, last):
             quote = max(enumerate(quotes), key=weight)[1] if quotes else ''
             # Avoid strings which start inside a table, a footnote, or a formula.
             # Ignore short fragments after math if most of the sentence was lost.
-            terms = LETTER.findall(content.lower())
+            indexed = (section_titles.get(n, '') + ' ' if page == min(pages) else '') + content
+            terms = LETTER.findall(indexed.lower())
             if not terms:
                 continue
             # A continuation can start mid-word, or consist of a caption alone.

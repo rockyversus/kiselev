@@ -58,3 +58,11 @@ for (const [question,n] of [
   ['Сколько плоскостей можно провести через две пересекающиеся прямые?',348],
   ['Сколько плоскостей можно провести через две параллельные прямые?',348]
 ]) assert.equal(search(question)[0].row.n,n,question);
+
+if (last >= 409) {
+  const [hit]=search('Равенство призм и пирамид');
+  assert.equal(hit.row.n,409);
+  assert.equal(hit.part.page,6);
+  assert.deepEqual(hit.row.owned,[361,362]);
+  assert.equal(search('Усечённая пирамида')[0].row.n,408);
+}
