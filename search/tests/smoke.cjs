@@ -86,3 +86,16 @@ if (last >= 411) {
   assert.deepEqual(search('§ 410 рис. 364'),[]);
   assert.equal(search('Где пересекаются диагонали параллелепипеда?')[0].row.n,411);
 }
+
+// «Во всяком» in a new theorem must not suppress the introduction.
+for (const q of ['Всякая ли обратная теорема верна?', 'Всегда ли верна обратная теорема?']) {
+  const [hit]=search(q);
+  assert.equal(hit.row.n,3);
+  assert.equal(hit.part.page,4);
+}
+if (last >= 413) {
+  assert.equal(search('Диагонали параллелепипеда')[0].row.n,411);
+  assert.equal(search('Квадрат диагонали прямоугольного параллелепипеда')[0].row.n,412);
+  assert.equal(search('Равны ли диагонали прямоугольного параллелепипеда?')[0].row.n,413);
+  assert.equal(search('рис. 365')[0].row.n,412);
+}

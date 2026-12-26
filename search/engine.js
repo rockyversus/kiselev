@@ -10,6 +10,7 @@ const KiselevSearch = (() => {
     разница отличить они всего иметь имеет имеют имеющий имел выглядит выглядят определить докажите доказать доказательство доказывается докажи
     признак признаки условии случае определение определения простыми такое называется называют называются
     искать посмотреть прочитать дано через помощью про получается сколько всегда вообще учебнике
+    всякий всякая всякое всякие всяком всякую всякого всякой всяким всяких всякому всякими
     если получится имеются могут который указывают известно доказывать верно увидеть строится`));
   // Inflection groups and a small set of school terminology equivalents.
   const groups = [
@@ -165,6 +166,13 @@ const KiselevSearch = (() => {
           if (matched.every(k=>lead.has(k))) score+=total*.7;
           if (matched.every(k=>title.has(k))) score+=total*1.15;
           if (matched.every(k=>cap.has(k))) score+=total*.9;
+          // Prefer an exact figure caption and a complete match in the
+          // displayed statement over scattered words in a long proof.
+          if (raw.length>=2 && raw.join(' ')===words(row.caption).join(' ')) score+=total;
+          if (keys.length>=3 && known.length===keys.length) {
+            const statement=new Set(tokens(row.parts[0].quote));
+            if (known.every(t=>statement.has(t))) score+=total*1.5;
+          }
           if (proof && /Теорем|Лемма/.test(row.title)) score+=total*.65;
           if (define && (/Определение/.test(row.title)||row.parts[0].text.slice(0,310).includes('называ'))) score+=total*.7;
           if (!proof && row.title==='Определение') score+=total*.22;
