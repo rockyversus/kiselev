@@ -71,3 +71,18 @@ if (last >= 409) {
   assert.deepEqual(hit.row.owned,[361,362]);
   assert.equal(search('Усечённая пирамида')[0].row.n,408);
 }
+
+if (last >= 411) {
+  const heading='Свойства граней и диагоналей параллелепипеда';
+  assert.equal(search(heading)[0].row.n,410);
+  assert.ok(!search('§ 409')[0].row.parts.some(p=>p.text.includes('свойства граней')));
+  for (const [fig,n] of [[363,410],[364,411]]) {
+    const [hit]=search('рис. '+fig);
+    assert.equal(hit.row.n,n);
+    assert.equal(hit.part.page,7);
+    assert.deepEqual(hit.row.owned,[fig]);
+  }
+  assert.match(search('рис. 364')[0].part.quote,/четыре диагонали пересекаются/);
+  assert.deepEqual(search('§ 410 рис. 364'),[]);
+  assert.equal(search('Где пересекаются диагонали параллелепипеда?')[0].row.n,411);
+}

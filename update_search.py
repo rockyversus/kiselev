@@ -78,9 +78,9 @@ def parse_pdf(key, url, first, last):
             # A left-aligned heading immediately before the paragraph number
             # belongs to the new section, even when it starts a new PDF page.
             prefix = part[start:m.start()]
-            label = re.search(r'(?m)^([А-ЯЁ][а-яё ,–-]{3,74})\s*\Z', prefix)
+            label = re.search(r'(?m)^([А-ЯЁ][а-яё ,–-]{3,74}(?:\n[а-яё][а-яё ,–-]{2,74})?)\s*\Z', prefix)
             if label:
-                section_titles[n] = label[1].strip()
+                section_titles[n] = compact(label[1])
                 prefix = prefix[:label.start()]
             if active is not None:
                 sections[active][page] = prefix
@@ -96,6 +96,25 @@ def parse_pdf(key, url, first, last):
             captions[f] = part[m.end():].split('\n')[0].split('Рис.')[0].strip()
     if list(sections) != expected:
         raise ValueError(f'Проверьте номера и порядок параграфов в {url}')
+
+    # Two captions may be printed side by side just before the second
+    # theorem. Keep the PDF page, but index the right caption with the
+    # paragraph that explicitly refers to it on that page.
+    for previous, current in zip(expected, expected[1:]):
+        page = min(sections[current])
+        before = sections[previous].get(page, '')
+        after = sections[current][page]
+        labels = list(CAPTION.finditer(before))
+        if len(labels) < 2 or '\n' in before[labels[-2].end():labels[-1].start()]:
+            continue
+        right = labels[-1]
+        ref = rf'рис\.\s*{right[1]}\b'
+        if re.search(ref, before) or not re.search(ref, after):
+            continue
+        if before[right.end():].strip() != captions[int(right[1])]:
+            continue
+        sections[previous][page] = before[:right.start()]
+        sections[current][page] = after + '\n' + before[right.start():]
 
     rows = []
     for n, pages in sections.items():
