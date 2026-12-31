@@ -39,7 +39,7 @@
     const links=document.createElement('div');
     links.className='links';
     const label=row.n<read.first?'Введение':'Книга '+book.roman;
-    const main=link(label+' · PDF, с. '+part.page,pdf(part.page));
+    const main=link(label+' · PDF 2026, с. '+part.page,pdf(part.page));
     main.setAttribute('aria-label','§ '+row.n+' · '+main.textContent);
     links.append(main);
     if (start!==part.page) links.append(link('Начало § '+row.n+' · с. '+start,pdf(start)));
@@ -48,6 +48,37 @@
     if (row.lesson) links.append(link('Интерактив к § '+row.lesson,'../interactive/#p'+row.lesson));
     item.append(links);
     return item;
+  }
+  // Treat requests for an edition separately from the geometry corpus.
+  function editions(query) {
+    const words=query.toLowerCase().match(/[а-яёa-z0-9]+/gu) || [];
+    const original=words.some(w=>/^(1914|оригинал(а|е|у|ом|ы)?|оригинальн(ый|ое|ая|ого|ую)|скан(а|ы)?|djvu)$/.test(w));
+    const download=words.some(w=>/^(скачать|скачивание|загрузить|pdf|пдф)$/.test(w));
+    if (!original && !download) return false;
+    const item=make('article','');
+    item.append(make('h2',original?'Оригинал 1914 года':'Скачать современное издание'));
+    item.append(make('p',original
+      ? 'Весь учебник доступен на Викискладе в формате DjVu. В PDF опубликованы части современной редакции.'
+      : 'Оба выпуска стереометрии доступны бесплатно в PDF. Издание 1914 года можно открыть отдельно.'));
+    const links=make('div','');
+    links.className='links';
+    const scan=link('Оригинал 1914 года · DjVu',"https://commons.wikimedia.org/wiki/File:А._П._Киселёв._Элементарная_геометрия_(1914).djvu");
+    if (original) links.append(scan);
+    const second=words.some(w=>/^(ii|2|вторую|вторая|многогранники)$/.test(w));
+    for (const book of (second ? [polyhedra,read] : [read,polyhedra])) {
+      const range=book===read?'Книгу I':'Книгу II, §§ '+book.first+'–'+book.last;
+      const pdf=link('Скачать '+range+' · PDF 2026','../'+book.url);
+      pdf.download=book.url.split('/').pop();
+      links.append(pdf);
+    }
+    if (!original) links.append(scan);
+    links.append(link('Сравнить издания · §§ 351–357','../compare/'));
+    item.append(links);
+    results.replaceChildren(item);
+    results.hidden=false;
+    examples.hidden=true;
+    status.textContent='Издания учебника А. П. Киселёва';
+    return true;
   }
   function reset() {
     status.textContent='';
@@ -60,6 +91,9 @@
     reset();
     clear.hidden=!input.value;
     if (!query) { input.focus(); return; }
+    // Keep explicit paragraph and figure lookups in the textbook search.
+    const numbered=/(?:§|параграф[аеу]?|пункт[аеу]?|п\.|рис(?:унок|унка)?\.?|черт[её]ж)\s*№?\s*\d/i.test(query);
+    if (!numbered && editions(query)) return;
     const hits=search(query);
     if (!hits.length) {
       status.textContent='В опубликованных параграфах нет уверенного совпадения. Попробуйте другой термин или откройте ';
