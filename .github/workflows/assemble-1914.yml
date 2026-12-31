@@ -17,7 +17,8 @@ jobs:
         run: |
           set -euo pipefail
           for n in 0 1 2; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/rockyversus/kiselev/contents/transfer/$n.part?ref=$GITHUB_SHA" >> original.pdf
+            curl -fsSL --retry 2 "https://raw.githubusercontent.com/rockyversus/kiselev/$GITHUB_SHA/transfer/$n.part" -o "$n.part"
+            cat "$n.part" >> original.pdf
           done
           echo '0ab1d69a8e2c4a7e6cd1623c0e405fc1332e555b1a914a9fa5fc7bc4a7cbd99f  original.pdf' | sha256sum -c -
           python3 -c 'import base64,json; print(json.dumps(dict(encoding="base64",content=base64.b64encode(open("original.pdf","rb").read()).decode())))' > blob.json
