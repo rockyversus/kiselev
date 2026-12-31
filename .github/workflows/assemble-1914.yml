@@ -1,0 +1,26 @@
+name: Assemble the verified 1914 PDF once
+on:
+  push:
+    branches: [transfer/original-1914-0ab1d69a]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.repository == 'rockyversus/kiselev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify the three parts and store only the original Git blob
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for n in 0 1 2; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/rockyversus/kiselev/contents/transfer/$n.part?ref=$GITHUB_SHA" >> original.pdf
+          done
+          echo '0ab1d69a8e2c4a7e6cd1623c0e405fc1332e555b1a914a9fa5fc7bc4a7cbd99f  original.pdf' | sha256sum -c -
+          python3 -c 'import base64,json; print(json.dumps(dict(encoding="base64",content=base64.b64encode(open("original.pdf","rb").read()).decode())))' > blob.json
+          result=$(gh api -X POST repos/rockyversus/kiselev/git/blobs --input blob.json --jq .sha)
+          echo "$result"
+          test "$result" = bcb9b208d0ffdf2e39742c5b5624e4e92405342a
