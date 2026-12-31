@@ -56,14 +56,19 @@
     const download=words.some(w=>/^(скачать|скачивание|загрузить|pdf|пдф)$/.test(w));
     if (!original && !download) return false;
     const item=make('article','');
-    item.append(make('h2',original?'Оригинал 1914 года':'Скачать современное издание'));
+    item.append(make('h2',original?'Оригинал 1914 года':'Скачать учебник в PDF'));
     item.append(make('p',original
-      ? 'Весь учебник доступен на Викискладе в формате DjVu. В PDF опубликованы части современной редакции.'
-      : 'Оба выпуска стереометрии доступны бесплатно в PDF. Издание 1914 года можно открыть отдельно.'));
+      ? 'Полный скан 23-го издания. Все 404 страницы в дореволюционной орфографии.'
+      : 'Оригинал 1914 года доступен целиком. В современной редакции вышли Книга I и часть Книги II стереометрии.'));
     const links=make('div','');
     links.className='links';
-    const scan=link('Оригинал 1914 года · DjVu',"https://commons.wikimedia.org/wiki/File:А._П._Киселёв._Элементарная_геометрия_(1914).djvu");
-    if (original) links.append(scan);
+    const scan=link('Открыть оригинал 1914 · PDF, 29 МБ','../assets/kiselev-1914.pdf');
+    const save=link('Скачать оригинал 1914 · PDF, 29 МБ',scan.href);
+    save.download='kiselev-1914.pdf';
+    if (original) {
+      if (download) links.append(save,scan);
+      else links.append(scan,save);
+    }
     const second=words.some(w=>/^(ii|2|вторую|вторая|многогранники)$/.test(w));
     for (const book of (second ? [polyhedra,read] : [read,polyhedra])) {
       const range=book===read?'Книгу I':'Книгу II, §§ '+book.first+'–'+book.last;
@@ -71,7 +76,7 @@
       pdf.download=book.url.split('/').pop();
       links.append(pdf);
     }
-    if (!original) links.append(scan);
+    if (!original) links.append(save,scan);
     links.append(link('Сравнить издания · §§ 351–357','../compare/'));
     item.append(links);
     results.replaceChildren(item);

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f3ea">
   <meta name="author" content="Ступников Вадим В.">
-  <meta name="description" content="Элементарная геометрия А. П. Киселёва: бережное современное открытое издание по книге 1914 года. Библиотека учебника 1914 года. Стереометрия, Книга I «Прямые и плоскости» доступна бесплатно.">
+  <meta name="description" content="«Элементарная геометрия» А. П. Киселёва. Откройте или скачайте полный скан издания 1914 года в PDF. Читайте стереометрию в современной орфографии и сравнивайте §§ 351–357.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <title>Геометрия Киселёва — современное открытое издание</title>
+  <title>Геометрия Киселёва — оригинал 1914 года в PDF и современное издание</title>
   <link rel="canonical" href="https://rockyversus.github.io/kiselev/">
   <link rel="stylesheet" href="styles.css">
   <style>
@@ -19,6 +19,11 @@
     html:has(#compare-351:target) { scroll-behavior: auto; }
     .hero.hero-lesson { grid-template-areas: "copy diagram" "links diagram"; grid-template-rows: auto auto; row-gap: 20px; min-height: 0; }
     .hero-lesson .hero-content { grid-area: copy; padding-top: 0; }
+    @media (max-width:340px) { .hero .edition-links a { font-size:13px } }
+    .library-files { display:grid; margin:14px 0 6px; max-width:460px }
+    .library-files strong { color:var(--ink); font-size:15px; margin:8px 0 }
+    .library-files a { display:flex; align-items:center; min-height:44px; padding:6px 0; color:var(--green); border-top:1px solid var(--line); font-size:15px; font-weight:600 }
+    .library-files a:hover, .library-files a:focus-visible { text-decoration:underline; text-underline-offset:3px }
     .edition-links { display:grid; max-width:400px; margin:0 0 18px; border-top:1px solid #bfbab0 }
     .edition-links a { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; border-bottom:1px solid #bfbab0; color:#203f30; font-size:clamp(14px,1.2vw,17px); font-weight:600 }
     .edition-links a span { color:#805f32; font-weight:400 }
@@ -92,8 +97,8 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Геометрия Киселёва">
   <meta property="og:url" content="https://rockyversus.github.io/kiselev/">
-  <meta property="og:title" content="Геометрия Киселёва — современное открытое издание">
-  <meta property="og:description" content="Классический учебник в современной орфографии. Первая книга стереометрии уже доступна бесплатно.">
+  <meta property="og:title" content="Геометрия Киселёва — оригинал 1914 года в PDF и современное издание">
+  <meta property="og:description" content="«Элементарная геометрия» А. П. Киселёва. Откройте или скачайте полный скан издания 1914 года в PDF. Читайте стереометрию в современной орфографии и сравнивайте §§ 351–357.">
   <meta property="og:image" content="https://rockyversus.github.io/kiselev/assets/social-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -133,9 +138,9 @@
         <div class="kicker"><span class="kicker-rule"></span> ОТКРЫТОЕ ИЗДАНИЕ · 1914 / СЕГОДНЯ</div>
         <h1 id="hero-title">Геометрия <br>Киселёва<span class="hero-dot">.</span></h1>
         <nav class="edition-links" aria-label="Выбор издания">
-          <a href="https://commons.wikimedia.org/wiki/File:%D0%90._%D0%9F._%D0%9A%D0%B8%D1%81%D0%B5%D0%BB%D1%91%D0%B2._%D0%AD%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F_%281914%29.djvu" target="_blank" rel="noopener noreferrer">Оригинал 1914 года · вся книга <span aria-hidden="true">→</span></a>
-          <a href="assets/kiselev-stereometry-book-1.pdf" target="_blank" rel="noopener">Стереометрия · Книга I, PDF 2026 <span aria-hidden="true">→</span></a>
-          <a data-compare-entry href="compare/">Сравнить издания · §§ 351–357 <span aria-hidden="true">→</span></a>
+          <a href="assets/kiselev-1914.pdf" target="_blank" rel="noopener">Оригинал 1914 · вся книга, PDF 29 МБ <span aria-hidden="true">→</span></a>
+          <a href="#modern-pdfs">Издание 2026 · стереометрия в PDF <span aria-hidden="true">↓</span></a>
+          <a data-compare-entry href="compare/">Читать и сравнивать · §§ 351–357 <span aria-hidden="true">→</span></a>
         </nav>
         <div class="lesson-question">
           <h2>Как начать урок о перпендикуляре к плоскости?</h2>
@@ -179,7 +184,15 @@
 
     <section class="library section" id="library" aria-labelledby="library-title">
       <div class="section-label"><span>01</span> ЭЛЕКТРОННАЯ БИБЛИОТЕКА</div>
-      <div class="library-heading"><div><h2 id="library-title">Все книги.<br><em>Один учебник.</em></h2><p>«Элементарная геометрия» состоит из двух разделов и восьми книг. Здесь будут появляться готовые выпуски современной редакции, доступные каждому.</p><a class="book-row-link" href="#oglavlenie">Оглавление всех восьми книг ↓</a></div><div class="library-progress"><span class="library-progress-caption">ОПУБЛИКОВАНО</span><strong>1 <small>из 8 книг</small></strong><div class="progress-segments" role="progressbar" aria-label="Опубликованные книги" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>По числу книг, не по объёму страниц.</p></div></div>
+      <div class="library-heading"><div><h2 id="library-title">Все книги.<br><em>Один учебник.</em></h2><p>«Элементарная геометрия» состоит из двух разделов и восьми книг. Оригинал доступен целиком. Современная редакция выходит по частям.</p>
+        <div class="library-files" id="modern-pdfs">
+          <strong>Стереометрия · издание 2026 года</strong>
+          <a href="assets/kiselev-stereometry-book-1.pdf" target="_blank" rel="noopener">Книга I. Прямые и плоскости · PDF →</a>
+          <a href="assets/kiselev-polyhedra.pdf" target="_blank" rel="noopener">Книга II. Многогранники · опубликованная часть, PDF →</a>
+          <strong>Оригинал 1914 года · 404 страницы</strong>
+          <a href="assets/kiselev-1914.pdf" download="kiselev-1914.pdf">Скачать весь учебник · PDF, 29 МБ ↓</a>
+        </div>
+        <a class="book-row-link" href="#oglavlenie">Оглавление всех восьми книг ↓</a></div><div class="library-progress"><span class="library-progress-caption">СОВРЕМЕННАЯ РЕДАКЦИЯ</span><strong>1 <small>из 8 книг</small></strong><div class="progress-segments" role="progressbar" aria-label="Опубликованные книги" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>По числу книг, не по объёму страниц.</p></div></div>
       <article class="release-feature" id="read" aria-labelledby="release-title">
         <figure class="release-cover"><img src="assets/stereo-cover.webp" alt="Подлинный титульный лист опубликованной Книги I стереометрии, 2026 год" loading="lazy"></figure>
         <div class="release-copy"><p class="release-kicker"><span class="release-dot"></span> ДОСТУПНО БЕСПЛАТНО · v1.0.1</p><div class="release-series">СТЕРЕОМЕТРИЯ · КНИГА I</div><h3 id="release-title">Прямые и плоскости.</h3><p class="release-description">Первый законченный выпуск: введение и пять глав Киселёва о геометрии пространства, перпендикулярности, параллельности и углах.</p>
@@ -451,7 +464,7 @@
 </ul>
 </div>
 </details>
-<p class="library-footnote">Счётчик учитывает только полные книги новой редакции. Оглавление воспроизведено по печатным с. 391–393 (листы скана 402–404). <a class="inline-link" href="https://commons.wikimedia.org/wiki/File:%D0%90._%D0%9F._%D0%9A%D0%B8%D1%81%D0%B5%D0%BB%D1%91%D0%B2._%D0%AD%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F_%281914%29.djvu" target="_blank" rel="noopener">Посмотреть оригинал 1914 года ↗</a></p>
+<p class="library-footnote">Счётчик учитывает только полные книги новой редакции. Оглавление воспроизведено по печатным с. 391–393 (листы скана 402–404). <a class="inline-link" href="assets/kiselev-1914.pdf" target="_blank" rel="noopener">Посмотреть оригинал 1914 года ↗</a></p>
     </section>
 
     <section class="section intro" id="about">
