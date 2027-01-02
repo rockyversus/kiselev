@@ -82,7 +82,7 @@ body:not([data-v="2"]) #book{max-width:800px}body:not([data-v="2"]) .pair{displa
 <nav aria-label="Издание"><button data-v="0"><span>Оригинал </span>1914</button><button data-v="2">Сравнение</button><button data-v="1"><span>Редакция </span>2026</button></nav>
 <div class="scale"><button id="minus" aria-label="Уменьшить">−</button><button id="reset" title="Исходный масштаб">100%</button><button id="plus" aria-label="Увеличить">+</button></div></header>
 <div id="legend"><div>1914 <small>Факсимиле</small></div><div>2026 <small>Современная редакция</small></div></div>
-<main tabindex="0" aria-label="А. П. Киселёв. Прямые и плоскости. Параграфы 351–357"><div id="book"></div></main><div id="mark" aria-hidden="true"></div>
+<main tabindex="0" aria-label="А. П. Киселёв. Прямые и плоскости. Параграфы 351–357"><div id="book"><p role="status">Загружаем страницы…</p></div></main><div id="mark" aria-hidden="true"></div>
 <footer><div class="line"><div></div></div><button id="place" title="Оглавление и части параграфа"></button><div id="jump"></div><button id="sheet" title="Открыть страницу оригинала целиком"></button><button id="info" aria-label="Об изданиях и конфиденциальности" title="Об изданиях и конфиденциальности">ⓘ</button></footer>
 <dialog id="modal" aria-labelledby="dialog-title"><div class="bar"><b id="dialog-title"></b><button id="close">Закрыть ×</button></div><div id="inside"></div><div id="privacy-slot"></div></dialog>
 <template id="after"><section id="continue"><h2>Продолжить чтение</h2>
@@ -324,12 +324,17 @@ addEventListener('hashchange',()=>{
  const id=location.hash.match(/^#p(\d+)$/)?.[1];
  if(ready&&rows.some(q=>q.id===id)){go(id);consumeLink()}
 });
+// The reading controls need rows and the decoded scans. An early click
+// otherwise opens an empty contents dialog or reads a missing anchor.
+const readingControls=all('header button,#place,#sheet');
+readingControls.forEach(button=>button.disabled=true);
 async function start(){
  let state;
  try{state=JSON.parse(localStorage.getItem(key))}catch{}
  if(state&&[0,1,2].includes(state.mode)){mode=mobile()&&state.mode===2?1:state.mode;scale=[100,125,150,175,200].includes(state.scale)?state.scale:100}
  await Promise.all(Object.entries(D.scans).map(async ([n,p])=>{let im=cache[n]=new Image;im.src=p[0];await im.decode()}));
  const dest=location.hash.match(/^#p(\d+)$/)?.[1];let p=labels[dest]?{id:dest}:state?.pos;
+ readingControls.forEach(button=>button.disabled=false);
  layout(p);
  if(dest&&rows.some(q=>q.id===dest))consumeLink();
  if(!p)seek({id:'351'});window.readerReady=true;
