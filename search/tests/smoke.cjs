@@ -109,3 +109,17 @@ if (last >= 413) {
   assert.equal(search('Равны ли диагонали прямоугольного параллелепипеда?')[0].row.n,413);
   assert.equal(search('рис. 365')[0].row.n,412);
 }
+
+if (last >= 414) {
+  for (const q of ['§ 414', 'рис. 366', 'Свойства параллельных сечений в пирамиде']) {
+    const [hit]=search(q);
+    assert.equal(hit.row.n,414);
+    assert.equal(hit.part.page,9);
+    assert.match(hit.part.quote,/^Если пирамида .*боковые рёбра и высота делятся этой плоскостью на части пропорциональные/);
+  }
+}
+if (last >= 417) {
+  assert.equal(search('Апофема правильной усечённой пирамиды')[0].row.n,415);
+  assert.equal(search('рис. 367')[0].row.n,416);
+  assert.equal(search('Если основания равновелики')[0].row.n,417);
+}

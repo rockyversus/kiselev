@@ -145,6 +145,14 @@ def parse_pdf(key, url, first, last):
                 focus = re.search(r'называется поверхность, обладающая|сумма всех плоских углов|любой третьей прямой|ровно одну плоскость|высотой призмы|перпендикуляр короче|называются скрещивающимися|называется двугранным углом|называют длину перпендикуляра|перпендикулярна и самой наклонной', q)
                 return (10 if focus else 0) + 2*complete + q.endswith('.') - i * .7
             quote = max(enumerate(quotes), key=weight)[1] if quotes else ''
+            # A numbered theorem may start with a figure reference and end
+            # its premise with a colon. Keep the first conclusion with it.
+            if quote.endswith('то:'):
+                first_claim = re.search(
+                    r'Если [А-Яа-яЁё -]+ \(рис\. \d+\) [а-яё ,–-]+, то: 1\. [а-яё ,–-]+(?=;)',
+                    compact(content))
+                if first_claim and quote in first_claim[0]:
+                    quote = first_claim[0]
             # Avoid strings which start inside a table, a footnote, or a formula.
             # Ignore short fragments after math if most of the sentence was lost.
             indexed = (section_titles.get(n, '') + ' ' if page == min(pages) else '') + content
